@@ -6,6 +6,10 @@
 
 Resolvers resolve one string in a plugin-specific format into a more generic format.  What resolver to use is determined by the URI scheme given in the abbreviation. When a plugin registers a resolver, it registers the uri scheme for that resolver.  For example, a resolver to turn launchpad bug numbers into http urls might be registered with the scheme `lp`, and using it would look like `lp:1424892`
 
+### Adapters
+
+Adapters allow other plugins to manipulate information through their service. Often times this will take the form of API calls to a web service, such as github or a kanban board.
+
 ## Use Cases:
 
 ### Work on a Bug
