@@ -2,6 +2,25 @@
 
 ## Plugin types:
 
+### Commands and Contexts
+
+Q command lines take the form `q [command] [context] [...]`  Plugins can register new commands and new contexts.  Commands are the verbs of the command line.  A top level command should be a generic verb that may be reused by many plugins, such as "add" or "remove" or "list".  Prefer to reuse an existing, well-known command rather than making a subtle variant.  
+
+Commands take a context, which is generally the object on which the verb acts, such as "bug" or "note" or "reminder".  The context determines what plugin is called with the command.  Contexts are registered with both a singular and plural name, so that they may be used in whichever way is more natural, i.e.
+
+`q list bugs`
+
+A command registers a number of commands and the contexts for those commands.
+
+```
+[plugins.launchpad] # launchpad is the name of the plugin
+    commands = ["add", "delete", "list"]
+    [plugins.launchpad.contexts]
+        bug = "bugs" # singular = plural
+```
+
+
+
 ### Resolvers
 
 Resolvers resolve one string in a plugin-specific format into a more generic format.  What resolver to use is determined by the URI scheme given in the abbreviation. When a plugin registers a resolver, it registers the uri scheme for that resolver.  For example, a resolver to turn launchpad bug numbers into http urls might be registered with the scheme `lp`, and using it would look like `lp:1424892`
